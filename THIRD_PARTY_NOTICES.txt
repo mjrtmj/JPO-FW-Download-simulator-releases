@@ -1,0 +1,98 @@
+JPO卷宗下載器 第三方元件授權聲明
+════════════════════════════════════
+
+本軟體之發佈包內含下列第三方元件。各元件之著作權屬其原權利人所有，
+並依各自之授權條款授權；本軟體之授權條款（LICENSE.txt）不適用於該等元件。
+
+各元件之完整授權全文，可於安裝目錄之 _internal 資料夾內各套件隨附之
+授權檔案，或各專案官方網站取得。常見之 MIT 與 BSD-3-Clause 授權全文
+附於本文件末尾。
+
+── 執行環境 ──────────────────────────
+Python                    PSF License 2.0        (c) Python Software Foundation
+Tcl/Tk                    Tcl/Tk License（BSD 式） (c) Tcl 相關權利人
+PyInstaller bootloader    GPL 2.0 with exception （其例外條款明文允許
+                          打包產物以任意授權散布，本軟體依此散布）
+Microsoft VC++ Runtime    Microsoft 可轉散布授權
+OpenSSL 3 (libssl/libcrypto)  Apache License 2.0
+zlib                      zlib License
+libffi                    MIT License
+
+── Python 套件 ──────────────────────
+httpx                     BSD-3-Clause           (c) Encode OSS Ltd.
+httpcore                  BSD-3-Clause           (c) Encode OSS Ltd.
+h11                       MIT License            (c) Nathaniel J. Smith 等
+anyio                     MIT License            (c) Alex Grönholm
+sniffio                   MIT 或 Apache-2.0 雙授權 (c) Nathaniel J. Smith 等
+idna                      BSD-3-Clause           (c) Kim Davies 等
+certifi                   Mozilla Public License 2.0
+pypdf                     BSD-3-Clause           (c) Mathieu Fenniak 等
+Pillow (PIL fork)         MIT-CMU License        (c) Jeffrey A. Clark 及貢獻者；
+                          原 PIL (c) Secret Labs AB / Fredrik Lundh
+cryptography              Apache-2.0 或 BSD-3-Clause 雙授權
+                          (c) The cryptography developers
+cffi                      MIT License            (c) Armin Rigo, Maciej Fijalkowski
+
+── 建置工具 ──────────────────────────
+本軟體之部分模組以 Cython（Apache License 2.0，(c) Cython 開發團隊）
+編譯為原生擴充模組；編譯產物內含 Cython 產生之執行期支援程式碼。
+
+── 安裝程式 ──────────────────────────
+本軟體之安裝檔以 Inno Setup（(c) Jordan Russell 與 Martijn Laan）產生，
+Inno Setup 依其授權條款可免費用於散布軟體。
+
+── 資料來源 ──────────────────────────
+本軟體透過日本特許庁「特許情報取得API」取得資料。API 之使用應遵守
+特許庁公布之利用規約；經由本軟體取得之審查文書，其後續重製、散布或
+其他利用，應由使用者自行依日本相關法令及特許庁規範辦理。
+
+════════════════════════════════════
+MIT License（通用全文）
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+════════════════════════════════════
+BSD 3-Clause License（通用全文）
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
