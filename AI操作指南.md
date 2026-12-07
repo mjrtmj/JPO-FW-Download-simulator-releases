@@ -1,6 +1,6 @@
 # JPO 卷宗下載器 — AI 操作指南（jpo-fw-cli）
 
-版本: v0.3.0
+版本: v0.3.1
 
 本文件是給 **AI 代理**（Claude、ChatGPT、Codex、Copilot…）讀的操作合約。
 使用者只要把這份文件整份交給 AI，AI 就能透過命令列下載日本專利案的審查卷宗
@@ -93,17 +93,17 @@ jpo-fw-cli --json <子命令> [參數]
 
 `--version`
 ```json
-{"ok": true, "cmd": "version", "version": "0.3.0"}
+{"ok": true, "cmd": "version", "version": "0.3.1"}
 ```
 
 `--help`（`for` 是子命令名，頂層說明時為 `null`；`usage` 是給人看的文字）
 ```json
-{"ok": true, "cmd": "help", "version": "0.3.0", "for": "download", "usage": "…", "hint": "…"}
+{"ok": true, "cmd": "help", "version": "0.3.1", "for": "download", "usage": "…", "hint": "…"}
 ```
 
 `normalize`（可一次給多個號碼；任何一個無效時 `ok: false`、`kind: invalid_number`，`numbers` 仍逐一列出）
 ```json
-{"ok": true, "cmd": "normalize", "version": "0.3.0",
+{"ok": true, "cmd": "normalize", "version": "0.3.1",
  "numbers": [{"raw": "特開2017-106700", "valid": true, "number_type": "publication",
               "value": "2017106700", "display": "特開2017-106700", "needs_lookup": true,
               "warnings": [], "error": null}]}
@@ -114,7 +114,7 @@ jpo-fw-cli --json <子命令> [參數]
 
 `quota`
 ```json
-{"ok": true, "cmd": "quota", "version": "0.3.0",
+{"ok": true, "cmd": "quota", "version": "0.3.1",
  "date_jst": "2026-12-07",
  "remaining": {"refusal": 197, "dispatch": 197, "application": 197, "numref": 98, "progress": 795},
  "daily_limits": {"refusal": 200, "dispatch": 200, "application": 200, "numref": 100, "progress": 800},
@@ -124,7 +124,7 @@ jpo-fw-cli --json <子命令> [參數]
 
 `download`（`batch` 形狀相同，另多 `list_file`、`summary.invalid_lines`、`invalid_lines`）
 ```json
-{"ok": true, "cmd": "download", "version": "0.3.0",
+{"ok": true, "cmd": "download", "version": "0.3.1",
  "endpoints_requested": ["refusal", "dispatch", "application"],
  "summary": {"cases": 1, "by_status": {"done": 1}},
  "stopped": null,
@@ -138,17 +138,27 @@ jpo-fw-cli --json <子命令> [參數]
    "endpoints": [
      {"endpoint": "refusal", "status": "done", "error": null,
       "html_files": ["official_JP2017561614_20180808_拒絶理由通知書.html",
-                     "official_JP2017561614_20190225_拒絶理由通知書.html"]},
+                     "official_JP2017561614_20190225_拒絶理由通知書.html"],
+      "skipped_duplicates": []},
      {"endpoint": "dispatch", "status": "done", "error": null,
-      "html_files": ["official_JP2017561614_20180808_拒絶理由通知書-2.html", "…",
-                     "official_JP2017561614_20190702_特許査定.html"]},
-     {"endpoint": "application", "status": "skipped", "error": null, "html_files": ["…"]}],
+      "html_files": ["official_JP2017561614_20190702_特許査定.html"],
+      "skipped_duplicates": [
+        {"src_name": "06118341717-jpntce.xml", "same_as_endpoint": "refusal",
+         "same_as": "official_JP2017561614_20180808_拒絶理由通知書.html"},
+        {"src_name": "06119079665-jpntce.xml", "same_as_endpoint": "refusal",
+         "same_as": "official_JP2017561614_20190225_拒絶理由通知書.html"}]},
+     {"endpoint": "application", "status": "skipped", "error": null, "html_files": ["…"],
+      "skipped_duplicates": []}],
    "trial_events": [],
    "pdf_files": [], "merged_pdf": null, "pdf_error": null,
    "notes": []}]}
 ```
 - `html_files`／`pdf_files` 是檔名，位於該案的 `output_dir` 內；`merged_pdf` 是全卷 PDF 的完整路徑
   （給了 `--merge` 且有產出時才有，否則 `null`）。
+- `skipped_duplicates`（v0.3.1 起，每個端點都有，通常是空陣列）：這個端點 ZIP 裡**內容與同一次執行中先處理的端點
+  完全相同**、因此沒有另外輸出 HTML 的書類。`src_name` 是 ZIP 內的檔名，`same_as` 是已輸出的那份 HTML 檔名
+  （在 `same_as_endpoint` 端點的 `html_files` 裡）。最常見的是 `dispatch` 端點也附上已發出的拒絶理由通知書
+  （見第 8 節）。這**不是錯誤**，該端點的 `status` 照常是 `done`／`skipped`；PDF 與全卷 PDF 也只收一份。
 - `pdf_error`：給了 `--pdf`／`--merge`，但有 PDF 沒轉出來或全卷沒產出時的原因；此時該案 `kind` 為 `pdf_failed`。
   沒給 `--pdf`／`--merge` 時為 `null`。
 - `trial_events`：本案有審判・異議或裁判事件時列出（`event_type`、`number`、`doc_count`、`first_doc`、`last_doc`）。
@@ -177,11 +187,14 @@ jpo-fw-cli --json <子命令> [參數]
 
 `rerender`
 ```json
-{"ok": true, "cmd": "rerender", "version": "0.3.0",
+{"ok": true, "cmd": "rerender", "version": "0.3.1",
  "dirs": [{"case_dir": "D:\\work\\jpo\\2017561614_ＬＡＤＡＲシステム及び方法",
            "ok": true, "kind": null, "retry": null, "error": null,
-           "html_files": ["official_JP2017561614_20180808_拒絶理由通知書.html"]}]}
+           "html_files": ["official_JP2017561614_20180808_拒絶理由通知書.html", "…"],
+           "skipped_duplicates": [{"src_name": "06118341717-jpntce.xml", "same_as_endpoint": "refusal",
+                                   "same_as": "official_JP2017561614_20180808_拒絶理由通知書.html"}, "…"]}]}
 ```
+- `skipped_duplicates` 意思同 `download`（rerender 一律依 refusal → dispatch → application 的順序處理）。
 - 資料夾不存在或底下沒有 `raw\*.zip` → 該項 `kind: input_file`；渲染失敗 → `render_failed`。
 - 頂層 `kind`：只有一個資料夾時是它的 `kind`；多個時為 `partial`。
 
@@ -202,7 +215,7 @@ jpo-fw-cli --json <子命令> [參數]
 | kind | exit | retry | 意思 | 你該做的事 |
 |---|---|---|---|---|
 | `usage` | 2 | `after_fix` | 子命令或參數不對；或 `--out` 路徑含疑似帳密字串 | 看 `error` 與 `usage` 修正後再試 |
-| `config` | 2 | `never` | 沒有設定 JPO API 帳號或密碼（`config.json` 壞掉時視同沒設；若環境變數帳密齊全則照常執行，頂層 `notes` 會提醒），或設定檔／`JPO_DL_OUTPUT_DIR` 指定的輸出資料夾含疑似帳密字串 | 停下來請使用者在視窗版「設定」填帳密（或設環境變數），或改輸出資料夾。**不要**猜、產生或索取帳密 |
+| `config` | 2 | `never` | 沒有設定 JPO API 帳號或密碼（`config.json` 壞掉時視同沒設；若環境變數帳密齊全則照常執行，頂層 `notes` 會提醒）；或 `config.json` 把 API 網址（`base_url`／`token_url`）改成不是 JPO 官方主機 `https://ip-data.jpo.go.jp` 的網址（v0.3.1 起：為免帳密送往別的主機，**整個指令不連線、沒有送出帳密**）；或設定檔／`JPO_DL_OUTPUT_DIR` 指定的輸出資料夾含疑似帳密字串 | 停下來請使用者在視窗版「設定」填帳密（或設環境變數）、刪掉 `config.json` 裡的網址欄位，或改輸出資料夾。**不要**猜、產生或索取帳密，也**不要**自己改 `config.json` |
 | `invalid_number` | 2 | `after_fix` | 號碼格式無法辨識 | 修正格式；不確定時先用 `normalize` 確認 |
 | `input_file` | 2 | `after_fix` | `batch` 清單檔讀不到、不是 UTF-8、或沒有任何有效號碼；`rerender` 的資料夾不存在或沒有 `raw\*.zip` | 修正路徑或清單檔 |
 | `auth` | 1 | `never` | JPO 拒絕這組帳密（錯誤、過期或停用） | **立刻停止，絕對不要重試**（重試不會變好，只會多打 API）；批次會自動中止整批。回報使用者確認帳密 |
@@ -270,9 +283,15 @@ jpo-fw-cli --json <子命令> [參數]
    └─ download_log.jsonl                                 ← 下載稽核紀錄（含工具版本）
 ```
 
-- 同日同書類名的第二份起檔名加 `-2`、`-3`。`dispatch` 端點的發送書類也包含已發出的拒絶理由通知書，
-  所以同一份通知書常會出現兩次（`refusal` 一份、`dispatch` 一份帶 `-2`），正文相同、只有頁尾的來源註記不同，
-  不是重複下載錯誤。
+- `dispatch` 端點的發送書類也包含已發出的拒絶理由通知書（與 `refusal` 端點的檔案逐位元組相同）。
+  v0.3.1 起**同一份書類只輸出一份**：先處理的端點（預設順序 `refusal` → `dispatch` → `application`）保留，
+  後面端點的那份不另產 HTML／PDF、也不進全卷 PDF，改列在該端點的 `skipped_duplicates`（見第 4 節）。
+  判定「同一份」只看內容是否完全相同（含同資料夾的附圖）；內容有任何不同就兩份都輸出。
+  只在**不同端點之間**去重：同一個端點 ZIP 裡的每一份都照常輸出（即使內容相同，例如重複送件）。
+  `raw\` 的原始 ZIP 一律原樣保存，不受影響。
+- 同日同書類名的第二份起（且沒有被上面的去重略過），檔名加 `-2`、`-3`。
+- v0.3.0 以前下載過的案件資料夾可能還留著當時多產的 `…拒絶理由通知書-2.html`（與同名 PDF）；
+  工具不會刪除既有檔案，重跑或 `rerender` 後它不會再出現在 `html_files` 裡，可請使用者自行刪除。
 - HTML 已逐字對照官方版面驗收，是本工具的主要成品；PDF 由 Edge 轉出，右上角沒有頁碼。
 
 ## 9. 輸出遮蔽
